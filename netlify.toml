@@ -1,0 +1,18 @@
+# Netlify build and deployment configuration
+[build]
+  # Command to build the Angular application
+  command = "npm install && ng build"
+  
+  # The directory to publish after the build is complete
+  publish = "dist/e-library-print-services/browser"
+
+[build.environment]
+  # Specify a recent Node.js version for the build environment
+  NODE_VERSION = "20"
+  
+# Redirect rule for Single Page Applications (SPA)
+# This ensures that all routes are handled by index.html, allowing Angular's router to work.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
